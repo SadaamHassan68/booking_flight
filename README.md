@@ -1,6 +1,8 @@
 # Flight Booking System
 
-A complete Flight Booking and Reservation Management System build with PHP and MySQL.
+![Daalo Airlines Preview](assets/images/preview.png)
+
+A complete Flight Booking and Reservation Management System built with PHP and MySQL.
 
 ## Features
 - **User Side**: Search flights, book tickets, manage bookings, view history.
