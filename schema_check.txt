@@ -1,0 +1,30 @@
+--- USERS TABLE ---
+id
+name
+email
+password
+phone
+address
+created_at
+updated_at
+role
+
+--- BOOKINGS TABLE ---
+id
+user_id
+flight_id
+passengers
+total_amount
+status
+passenger_details
+created_at
+updated_at
+
+--- ADMINS TABLE ---
+id
+username
+password
+email
+full_name
+created_at
+updated_at

@@ -52,6 +52,7 @@ CREATE TABLE IF NOT EXISTS flight_schedule (
     departure_time DATETIME NOT NULL,
     arrival_time DATETIME NOT NULL,
     seat_capacity INT NOT NULL,
+    status ENUM('Scheduled', 'Delayed', 'Cancelled', 'Landed') DEFAULT 'Scheduled',
     FOREIGN KEY (flight_id) REFERENCES flights(flight_id) ON DELETE CASCADE,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );

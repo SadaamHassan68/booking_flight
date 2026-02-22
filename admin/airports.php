@@ -120,4 +120,4 @@ $airports = $pdo->query("SELECT * FROM airports ORDER BY city ASC")->fetchAll();
     </div>
 </div>
 
-<?php require_once '../includes/footer.php'; ?>
+

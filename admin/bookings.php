@@ -8,14 +8,15 @@ if (!isset($_SESSION['admin_id'])) {
 }
 
 // Fetch Bookings with massive join
+// Fetch Bookings with massive join
 $query = "
     SELECT b.booking_id, b.booking_reference, b.passenger_name, b.booking_date, b.status, b.total_price,
-           u.username as booked_by,
+           u.name as booked_by,
            f.flight_number, f.airline,
            s.departure_time,
            d.airport_code as dep_code, a.airport_code as arr_code
     FROM bookings b
-    JOIN users u ON b.user_id = u.user_id
+    JOIN users u ON b.user_id = u.id
     JOIN flight_schedule s ON b.schedule_id = s.schedule_id
     JOIN flights f ON s.flight_id = f.flight_id
     JOIN airports d ON f.departure_airport_id = d.airport_id
@@ -79,4 +80,4 @@ $bookings = $pdo->query($query)->fetchAll();
     </div>
 </div>
 
-<?php require_once '../includes/footer.php'; ?>
+

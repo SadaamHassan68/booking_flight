@@ -2,12 +2,15 @@
 require_once '../config/db.php';
 require_once '../includes/header.php';
 
+// Support both 'date' and 'departure_date' parameter names for backward compatibility
 $from_id = $_GET['from'] ?? '';
 $to_id = $_GET['to'] ?? '';
-$date = $_GET['date'] ?? '';
+$date = $_GET['departure_date'] ?? $_GET['date'] ?? '';
 
 $schedules = [];
-if ($from_id && $to_id && $date) {
+$has_search_params = !empty($from_id) && !empty($to_id) && !empty($date);
+
+if ($has_search_params) {
     $sql = "
         SELECT s.*, f.flight_number, f.airline, f.price,
                d.city as dep_city, A.city as arr_city,
@@ -20,6 +23,7 @@ if ($from_id && $to_id && $date) {
           AND f.arrival_airport_id = ?
           AND DATE(s.departure_time) = ?
           AND s.seat_capacity > 0
+          AND (s.status = 'Scheduled' OR s.status IS NULL)
         ORDER BY s.departure_time ASC
     ";
     $stmt = $pdo->prepare($sql);
@@ -32,16 +36,31 @@ if ($from_id && $to_id && $date) {
     <div style="margin-bottom: 3rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
         <div>
             <h1 style="font-size: 2.5rem; margin-bottom: 0.5rem;">Available Flights</h1>
+            <?php if ($has_search_params && !empty($date)): ?>
             <p style="color: var(--text-secondary);">
                 <i class="fas fa-map-marker-alt" style="color: var(--primary-color);"></i> Results for your search on <strong><?php echo date('M d, Y', strtotime($date)); ?></strong>
             </p>
+            <?php else: ?>
+            <p style="color: var(--text-secondary);">
+                <i class="fas fa-search" style="color: var(--primary-color);"></i> Please use the search form to find flights
+            </p>
+            <?php endif; ?>
         </div>
         <a href="../index.php" class="btn btn-outline" style="border-radius: 30px; padding: 0.75rem 1.5rem;">
             <i class="fas fa-search" style="margin-right: 0.5rem;"></i> Modify Search
         </a>
     </div>
 
-    <?php if (empty($schedules)): ?>
+    <?php if (!$has_search_params): ?>
+        <div class="card glass-card" style="text-align: center; padding: 5rem 2rem;">
+            <div style="font-size: 4rem; color: var(--primary-color); opacity: 0.2; margin-bottom: 2rem;">
+                <i class="fas fa-search"></i>
+            </div>
+            <h2>Start Your Search</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 2rem;">Use the search form on the homepage to find available flights for your desired route and date.</p>
+            <a href="../index.php" class="btn btn-primary btn-lg">Go to Search</a>
+        </div>
+    <?php elseif (empty($schedules)): ?>
         <div class="card glass-card" style="text-align: center; padding: 5rem 2rem;">
             <div style="font-size: 4rem; color: var(--error-color); opacity: 0.2; margin-bottom: 2rem;">
                 <i class="fas fa-plane-slash"></i>

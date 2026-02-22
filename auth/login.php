@@ -13,28 +13,26 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     if (empty($email) || empty($password)) {
         $error = "Please fill in all fields.";
     } else {
-        // Check Admin First
-        $stmt = $pdo->prepare("SELECT * FROM admins WHERE email = ?");
-        $stmt->execute([$email]);
-        $admin = $stmt->fetch();
-
-        if ($admin && password_verify($password, $admin['password'])) {
-            $_SESSION['admin_id'] = $admin['admin_id'];
-            $_SESSION['admin_name'] = $admin['username'];
-            header("Location: ../admin/dashboard.php");
-            exit;
-        }
-
-        // Check User
+        // Authenticate User (Admins are now users with role='admin')
         $stmt = $pdo->prepare("SELECT * FROM users WHERE email = ?");
         $stmt->execute([$email]);
         $user = $stmt->fetch();
 
         if ($user && password_verify($password, $user['password'])) {
-            $_SESSION['user_id'] = $user['user_id'];
-            $_SESSION['user_name'] = $user['username'];
-            header("Location: ../user/dashboard.php");
-            exit;
+            // Set User Session
+            $_SESSION['user_id'] = $user['id'];
+            $_SESSION['user_name'] = $user['name'];
+
+            // Check if Admin
+            if (isset($user['role']) && $user['role'] === 'admin') {
+                $_SESSION['admin_id'] = $user['id'];
+                $_SESSION['admin_name'] = $user['name'];
+                header("Location: ../admin/dashboard.php");
+                exit;
+            } else {
+                header("Location: ../user/dashboard.php");
+                exit;
+            }
         }
 
         $error = "Invalid email or password.";

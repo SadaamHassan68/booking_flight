@@ -576,6 +576,229 @@ require_once 'includes/header.php';
     </div>
 </section>
 
+<!-- Available Flights Section -->
+<?php
+// Fetch upcoming flight schedules
+$upcoming_flights = $pdo->query("
+    SELECT s.*, f.flight_number, f.airline, f.price,
+           d.city as dep_city, d.airport_code as dep_code, d.country as dep_country,
+           a.city as arr_city, a.airport_code as arr_code, a.country as arr_country
+    FROM flight_schedule s
+    JOIN flights f ON s.flight_id = f.flight_id
+    JOIN airports d ON f.departure_airport_id = d.airport_id
+    JOIN airports a ON f.arrival_airport_id = a.airport_id
+    WHERE s.departure_time > NOW() 
+    AND (s.status = 'Scheduled' OR s.status IS NULL)
+    ORDER BY s.departure_time ASC
+    LIMIT 6
+")->fetchAll();
+?>
+
+<section class="section-padding" style="background: linear-gradient(180deg, #F8FAFC 0%, #fff 100%);">
+    <div class="section-header">
+        <span class="section-tag">Book Your Journey</span>
+        <h2 class="section-title">Available Flights</h2>
+        <p style="color: #64748B; font-size: 1.1rem; max-width: 600px; margin: 1rem auto 0;">
+            Browse our upcoming flights and secure your seat today
+        </p>
+    </div>
+
+    <?php if (count($upcoming_flights) > 0): ?>
+    <div style="max-width: 1300px; margin: 0 auto; padding: 0 2rem;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 30px;">
+            <?php foreach ($upcoming_flights as $flight): 
+                $dep_time = new DateTime($flight['departure_time']);
+                $arr_time = new DateTime($flight['arrival_time']);
+                $duration = $dep_time->diff($arr_time);
+            ?>
+            <div class="flight-card animate-scroll" style="
+                background: rgba(255, 255, 255, 0.9);
+                backdrop-filter: blur(20px);
+                border: 1px solid rgba(0, 102, 204, 0.1);
+                border-radius: var(--radius-md);
+                padding: 2rem;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+                transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+                position: relative;
+                overflow: hidden;
+            ">
+                <!-- Airline Badge -->
+                <div style="
+                    position: absolute;
+                    top: 1.5rem;
+                    right: 1.5rem;
+                    background: var(--gradient-primary);
+                    color: #fff;
+                    padding: 0.5rem 1rem;
+                    border-radius: 50px;
+                    font-size: 0.75rem;
+                    font-weight: 800;
+                    text-transform: uppercase;
+                    letter-spacing: 1px;
+                ">
+                    <?php echo htmlspecialchars($flight['airline']); ?>
+                </div>
+
+                <!-- Flight Number -->
+                <div style="margin-bottom: 1.5rem;">
+                    <div style="color: #64748B; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.25rem;">
+                        Flight Number
+                    </div>
+                    <div style="font-size: 1.5rem; font-weight: 800; color: var(--secondary);">
+                        <?php echo htmlspecialchars($flight['flight_number']); ?>
+                    </div>
+                </div>
+
+                <!-- Route -->
+                <div style="
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    margin-bottom: 2rem;
+                    padding: 1.5rem;
+                    background: #F8FAFC;
+                    border-radius: var(--radius-sm);
+                ">
+                    <div style="flex: 1; text-align: center;">
+                        <div style="font-size: 2rem; font-weight: 800; color: var(--primary); margin-bottom: 0.25rem;">
+                            <?php echo htmlspecialchars($flight['dep_code']); ?>
+                        </div>
+                        <div style="font-size: 0.9rem; color: #64748B; font-weight: 600;">
+                            <?php echo htmlspecialchars($flight['dep_city']); ?>
+                        </div>
+                    </div>
+
+                    <div style="flex: 0 0 60px; text-align: center;">
+                        <i class="fas fa-plane" style="color: var(--primary); font-size: 1.5rem; transform: rotate(90deg);"></i>
+                        <div style="font-size: 0.7rem; color: #64748B; margin-top: 0.5rem; font-weight: 600;">
+                            <?php echo $duration->h . 'h ' . $duration->i . 'm'; ?>
+                        </div>
+                    </div>
+
+                    <div style="flex: 1; text-align: center;">
+                        <div style="font-size: 2rem; font-weight: 800; color: var(--primary); margin-bottom: 0.25rem;">
+                            <?php echo htmlspecialchars($flight['arr_code']); ?>
+                        </div>
+                        <div style="font-size: 0.9rem; color: #64748B; font-weight: 600;">
+                            <?php echo htmlspecialchars($flight['arr_city']); ?>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Time Details -->
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem;">
+                    <div>
+                        <div style="color: #64748B; font-size: 0.75rem; font-weight: 600; margin-bottom: 0.5rem;">
+                            <i class="fas fa-plane-departure" style="margin-right: 0.25rem;"></i> DEPARTURE
+                        </div>
+                        <div style="font-weight: 700; color: var(--secondary);">
+                            <?php echo $dep_time->format('M d, Y'); ?>
+                        </div>
+                        <div style="font-size: 1.1rem; font-weight: 800; color: var(--primary);">
+                            <?php echo $dep_time->format('H:i'); ?>
+                        </div>
+                    </div>
+                    <div>
+                        <div style="color: #64748B; font-size: 0.75rem; font-weight: 600; margin-bottom: 0.5rem;">
+                            <i class="fas fa-plane-arrival" style="margin-right: 0.25rem;"></i> ARRIVAL
+                        </div>
+                        <div style="font-weight: 700; color: var(--secondary);">
+                            <?php echo $arr_time->format('M d, Y'); ?>
+                        </div>
+                        <div style="font-size: 1.1rem; font-weight: 800; color: var(--primary);">
+                            <?php echo $arr_time->format('H:i'); ?>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Seats Available -->
+                <div style="
+                    background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+                    color: #fff;
+                    padding: 0.75rem;
+                    border-radius: var(--radius-sm);
+                    text-align: center;
+                    margin-bottom: 1.5rem;
+                    font-weight: 700;
+                ">
+                    <i class="fas fa-chair" style="margin-right: 0.5rem;"></i>
+                    <?php echo $flight['seat_capacity']; ?> Seats Available
+                </div>
+
+                <!-- Price and Book Button -->
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 1rem;">
+                    <div>
+                        <div style="color: #64748B; font-size: 0.8rem; font-weight: 600;">Starting from</div>
+                        <div style="font-size: 2rem; font-weight: 800; color: var(--primary);">
+                            $<?php echo number_format($flight['price'], 0); ?>
+                        </div>
+                    </div>
+                    <a href="user/book_flight.php?schedule_id=<?php echo $flight['schedule_id']; ?>" 
+                       style="
+                        background: var(--gradient-primary);
+                        color: #fff;
+                        padding: 1rem 2rem;
+                        border-radius: 50px;
+                        font-weight: 800;
+                        text-decoration: none;
+                        display: inline-flex;
+                        align-items: center;
+                        gap: 0.5rem;
+                        transition: all 0.3s ease;
+                        box-shadow: 0 4px 15px rgba(0, 102, 204, 0.3);
+                    " onmouseover="this.style.transform='translateY(-3px)'; this.style.boxShadow='0 8px 25px rgba(0, 102, 204, 0.4)';" 
+                       onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 15px rgba(0, 102, 204, 0.3)';">
+                        Book Now <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+            <?php endforeach; ?>
+        </div>
+
+        <!-- View All Flights Button -->
+        <div style="text-align: center; margin-top: 4rem;">
+            <a href="user/search_flights.php" style="
+                display: inline-flex;
+                align-items: center;
+                gap: 0.75rem;
+                padding: 1.25rem 3rem;
+                background: var(--secondary);
+                color: #fff;
+                text-decoration: none;
+                border-radius: 50px;
+                font-weight: 800;
+                font-size: 1.1rem;
+                transition: all 0.3s ease;
+                box-shadow: 0 10px 30px rgba(26, 43, 76, 0.3);
+            " onmouseover="this.style.transform='scale(1.05)';" onmouseout="this.style.transform='scale(1)';">
+                View All Flights <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+    <?php else: ?>
+    <div style="text-align: center; padding: 4rem 2rem; max-width: 600px; margin: 0 auto;">
+        <div style="
+            width: 120px;
+            height: 120px;
+            background: #F0F7FF;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 2rem;
+        ">
+            <i class="fas fa-plane-slash" style="font-size: 3rem; color: var(--primary);"></i>
+        </div>
+        <h3 style="font-size: 1.8rem; font-weight: 800; color: var(--secondary); margin-bottom: 1rem;">
+            No Flights Scheduled Yet
+        </h3>
+        <p style="color: #64748B; font-size: 1.1rem; line-height: 1.6;">
+            We're currently updating our flight schedules. Please check back soon or use the search above to find available routes.
+        </p>
+    </div>
+    <?php endif; ?>
+</section>
+
 <!-- Featured Destinations -->
 <section class="section-padding">
     <div class="section-header">

@@ -5,9 +5,28 @@
 A complete Flight Booking and Reservation Management System built with PHP and MySQL.
 
 ## Features
-- **User Side**: Search flights, book tickets, manage bookings, view history.
-- **Admin Side**: Dashboard stats, manage airports, flight routes, schedules, and view bookings.
-- **Design**: Modern, responsive UI with glassmorphism effects.
+- **User Side**: 
+  - Browse available flights on homepage
+  - Search flights by route and date
+  - Book tickets with real-time availability
+  - Manage bookings and view history
+  - View ticket details
+  
+- **Admin Side**: 
+  - Dashboard with statistics
+  - Manage airports (add/delete)
+  - Manage flight routes (add/delete)
+  - **Manage flight schedules** (add specific dates/times for flights)
+  - Update flight status (Scheduled, Delayed, Cancelled, Landed)
+  - View all bookings
+  - Manage users
+  
+- **Homepage**: 
+  - **Dynamic "Available Flights" section** displays upcoming scheduled flights
+  - Shows flight details: route, times, price, seats available
+  - Direct booking links for each flight
+  
+- **Design**: Modern, responsive UI with glassmorphism effects and premium styling.
 
 ## Setup Instructions
 
@@ -38,7 +57,39 @@ A complete Flight Booking and Reservation Management System built with PHP and M
 - `includes/`: Header/Footer templates
 - `assets/`: CSS/JS resources
 
+## How It Works - Admin Workflow
+
+1. **Add Airports** (`admin/airports.php`)
+   - Add departure and arrival airports with codes (e.g., JFK, DXB)
+
+2. **Create Flight Routes** (`admin/flights.php`)
+   - Define flight routes between airports
+   - Set flight number, airline, and base price
+
+3. **Schedule Flights** (`admin/schedules.php`)
+   - Select a flight route
+   - Add specific departure and arrival times
+   - Set seat capacity
+   - Flights automatically appear on the homepage!
+
+4. **Manage Flight Status** (`admin/schedules.php`)
+   - Update status: Scheduled, Delayed, Cancelled, or Landed
+   - Only "Scheduled" flights appear on the homepage
+
+## Database Migration (For Existing Installations)
+
+If you already have the database set up and need to add the `status` column to the `flight_schedule` table:
+
+```bash
+# Option 1: Run the migration file in phpMyAdmin
+# Import: migration_add_status.sql
+
+# Option 2: Run via MySQL command line
+mysql -u root -p flight_booking < migration_add_status.sql
+```
+
 ## Technology Stack
 - PHP (Native)
 - MySQL
 - HTML5 / CSS3 (Custom "Premium" Design)
+
