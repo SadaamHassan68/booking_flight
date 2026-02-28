@@ -52,4 +52,6 @@ $is_admin_area = (strpos($current_uri, '/admin/') !== false);
             </ul>
         </div>
     </nav>
-    <?php endif; ?>
+    <?php else: ?>
+    <!-- Admin Navigation is side-bar only -->
+<?php endif; ?>

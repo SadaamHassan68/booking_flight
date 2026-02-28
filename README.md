@@ -4,6 +4,31 @@
 
 A complete Flight Booking and Reservation Management System built with PHP and MySQL.
 
+## 📊 Data Flow Diagram (DFD)
+
+The diagram below shows how data flows between users, the admin, the system, and the payment gateway.
+
+![Data Flow Diagram](assets/images/data_flow_diagram.svg)
+
+### DFD Overview
+| Actor | Sends to System | Receives from System |
+|---|---|---|
+| 👤 **User** | Login, Search, Book, Pay | Flight Results, Confirmation |
+| 🛡️ **Admin** | Manage Flights, Users | Reports, Dashboard Stats |
+| 💳 **Payment Gateway** | Payment Status | Payment Request |
+
+## 📐 UML Diagrams
+
+### Use Case Diagram
+Shows interactions between Users, Admin, and the Payment Gateway.
+
+![UML Use Case Diagram](assets/images/uml_use_case.svg)
+
+### Class Diagram
+Shows the structure of all system classes, their attributes, methods, and relationships.
+
+![UML Class Diagram](assets/images/uml_class_diagram.svg)
+
 ## Features
 - **User Side**: 
   - Browse available flights on homepage

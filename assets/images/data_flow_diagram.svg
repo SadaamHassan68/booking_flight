@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 620" width="900" height="620" font-family="Segoe UI, Arial, sans-serif">
+
+  <!-- Background -->
+  <rect width="900" height="620" fill="#f0f4f8" rx="16"/>
+
+  <!-- Title -->
+  <text x="450" y="40" text-anchor="middle" font-size="20" font-weight="bold" fill="#1a2e4a">Data Flow Diagram – Flight Booking System</text>
+  <text x="450" y="62" text-anchor="middle" font-size="13" fill="#5a7a9a">(Level 0 – Context Diagram)</text>
+
+  <!-- ══════════════════════════════════════════
+       CENTRAL PROCESS CIRCLE
+  ══════════════════════════════════════════ -->
+  <circle cx="450" cy="290" r="110" fill="#1e6fd9" stroke="#0d47a1" stroke-width="3"/>
+  <text x="450" y="278" text-anchor="middle" font-size="15" font-weight="bold" fill="white">Flight Booking</text>
+  <text x="450" y="298" text-anchor="middle" font-size="15" font-weight="bold" fill="white">System</text>
+  <text x="450" y="318" text-anchor="middle" font-size="11" fill="#cce0ff">(Central Process)</text>
+
+  <!-- ══════════════════════════════════════════
+       EXTERNAL ENTITY: USER (Left)
+  ══════════════════════════════════════════ -->
+  <rect x="40" y="240" width="130" height="60" rx="8" fill="#ffffff" stroke="#1a2e4a" stroke-width="2.5"/>
+  <text x="105" y="266" text-anchor="middle" font-size="14" font-weight="bold" fill="#1a2e4a">👤 User</text>
+  <text x="105" y="284" text-anchor="middle" font-size="11" fill="#5a7a9a">Passenger</text>
+
+  <!-- ══════════════════════════════════════════
+       EXTERNAL ENTITY: ADMIN (Right)
+  ══════════════════════════════════════════ -->
+  <rect x="730" y="240" width="130" height="60" rx="8" fill="#ffffff" stroke="#1a2e4a" stroke-width="2.5"/>
+  <text x="795" y="266" text-anchor="middle" font-size="14" font-weight="bold" fill="#1a2e4a">🛡️ Admin</text>
+  <text x="795" y="284" text-anchor="middle" font-size="11" fill="#5a7a9a">Administrator</text>
+
+  <!-- ══════════════════════════════════════════
+       EXTERNAL ENTITY: PAYMENT GATEWAY (Bottom)
+  ══════════════════════════════════════════ -->
+  <rect x="325" y="520" width="250" height="60" rx="8" fill="#ffffff" stroke="#1a2e4a" stroke-width="2.5"/>
+  <text x="450" y="546" text-anchor="middle" font-size="14" font-weight="bold" fill="#1a2e4a">💳 Payment Gateway</text>
+  <text x="450" y="564" text-anchor="middle" font-size="11" fill="#5a7a9a">e.g. Stripe / PayPal</text>
+
+  <!-- ══════════════════════════════════════════
+       DATA STORES (Top)
+  ══════════════════════════════════════════ -->
+  <!-- D1: Database -->
+  <rect x="310" y="90" width="280" height="38" rx="0" fill="#e8f0fe" stroke="#5a7a9a" stroke-width="2"/>
+  <line x1="310" y1="90" x2="310" y2="128" stroke="#5a7a9a" stroke-width="2"/>
+  <text x="340" y="107" font-size="12" font-weight="bold" fill="#1a2e4a">D1</text>
+  <line x1="358" y1="90" x2="358" y2="128" stroke="#5a7a9a" stroke-width="1.5"/>
+  <text x="450" y="107" text-anchor="middle" font-size="12" fill="#1a2e4a">Users, Flights, Bookings, Payments</text>
+  <text x="450" y="121" text-anchor="middle" font-size="10" fill="#5a7a9a">MySQL Database</text>
+
+  <!-- ══════════════════════════════════════════
+       ARROWS: USER ←→ SYSTEM
+  ══════════════════════════════════════════ -->
+
+  <!-- Arrow: User → System (Login/Register/Search/Book) -->
+  <line x1="170" y1="265" x2="338" y2="265" stroke="#1e6fd9" stroke-width="2" marker-end="url(#arrowBlue)"/>
+  <!-- Label box for that arrow -->
+  <rect x="178" y="218" width="138" height="44" rx="5" fill="#dbeafe" stroke="#1e6fd9" stroke-width="1"/>
+  <text x="247" y="233" text-anchor="middle" font-size="10" fill="#1a2e4a">Login / Register</text>
+  <text x="247" y="246" text-anchor="middle" font-size="10" fill="#1a2e4a">Search Flights</text>
+  <text x="247" y="259" text-anchor="middle" font-size="10" fill="#1a2e4a">Book &amp; Pay</text>
+  <!-- Dashed line from label to arrow -->
+  <line x1="247" y1="262" x2="247" y2="265" stroke="#1e6fd9" stroke-width="1" stroke-dasharray="3,2"/>
+
+  <!-- Arrow: System → User (Results/Confirmation) -->
+  <line x1="338" y1="305" x2="170" y2="305" stroke="#2ecc71" stroke-width="2" marker-end="url(#arrowGreen)"/>
+  <!-- Label -->
+  <rect x="178" y="308" width="138" height="32" rx="5" fill="#dcfce7" stroke="#2ecc71" stroke-width="1"/>
+  <text x="247" y="323" text-anchor="middle" font-size="10" fill="#1a2e4a">Flight Results</text>
+  <text x="247" y="336" text-anchor="middle" font-size="10" fill="#1a2e4a">Booking Confirmation</text>
+
+  <!-- ══════════════════════════════════════════
+       ARROWS: ADMIN ←→ SYSTEM
+  ══════════════════════════════════════════ -->
+
+  <!-- Arrow: Admin → System (Manage) -->
+  <line x1="730" y1="265" x2="562" y2="265" stroke="#1e6fd9" stroke-width="2" marker-end="url(#arrowBlue)"/>
+  <!-- Label -->
+  <rect x="584" y="218" width="138" height="44" rx="5" fill="#dbeafe" stroke="#1e6fd9" stroke-width="1"/>
+  <text x="653" y="233" text-anchor="middle" font-size="10" fill="#1a2e4a">Manage Flights</text>
+  <text x="653" y="246" text-anchor="middle" font-size="10" fill="#1a2e4a">Manage Schedules</text>
+  <text x="653" y="259" text-anchor="middle" font-size="10" fill="#1a2e4a">Manage Users</text>
+  <line x1="653" y1="262" x2="653" y2="265" stroke="#1e6fd9" stroke-width="1" stroke-dasharray="3,2"/>
+
+  <!-- Arrow: System → Admin (Reports) -->
+  <line x1="562" y1="305" x2="730" y2="305" stroke="#2ecc71" stroke-width="2" marker-end="url(#arrowGreen)"/>
+  <!-- Label -->
+  <rect x="584" y="308" width="138" height="32" rx="5" fill="#dcfce7" stroke="#2ecc71" stroke-width="1"/>
+  <text x="653" y="323" text-anchor="middle" font-size="10" fill="#1a2e4a">Booking Reports</text>
+  <text x="653" y="336" text-anchor="middle" font-size="10" fill="#1a2e4a">Dashboard Stats</text>
+
+  <!-- ══════════════════════════════════════════
+       ARROWS: SYSTEM ←→ PAYMENT GATEWAY
+  ══════════════════════════════════════════ -->
+
+  <!-- Arrow: System → Payment Gateway -->
+  <line x1="420" y1="400" x2="410" y2="518" stroke="#1e6fd9" stroke-width="2" marker-end="url(#arrowBlue)"/>
+  <!-- Label -->
+  <rect x="310" y="430" width="120" height="25" rx="5" fill="#dbeafe" stroke="#1e6fd9" stroke-width="1"/>
+  <text x="370" y="447" text-anchor="middle" font-size="10" fill="#1a2e4a">Payment Request</text>
+
+  <!-- Arrow: Payment Gateway → System -->
+  <line x1="480" y1="518" x2="490" y2="400" stroke="#2ecc71" stroke-width="2" marker-end="url(#arrowGreen)"/>
+  <!-- Label -->
+  <rect x="470" y="430" width="120" height="25" rx="5" fill="#dcfce7" stroke="#2ecc71" stroke-width="1"/>
+  <text x="530" y="447" text-anchor="middle" font-size="10" fill="#1a2e4a">Payment Status</text>
+
+  <!-- ══════════════════════════════════════════
+       ARROW: SYSTEM ↔ DATABASE (Top)
+  ══════════════════════════════════════════ -->
+  <line x1="430" y1="180" x2="430" y2="128" stroke="#9b59b6" stroke-width="2" marker-end="url(#arrowPurple)"/>
+  <line x1="470" y1="128" x2="470" y2="180" stroke="#9b59b6" stroke-width="2" marker-end="url(#arrowPurple)"/>
+  <text x="505" y="158" font-size="10" fill="#9b59b6">Store/Retrieve</text>
+
+  <!-- ══════════════════════════════════════════
+       ARROW MARKERS (Definitions)
+  ══════════════════════════════════════════ -->
+  <defs>
+    <marker id="arrowBlue" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#1e6fd9"/>
+    </marker>
+    <marker id="arrowGreen" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#2ecc71"/>
+    </marker>
+    <marker id="arrowPurple" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#9b59b6"/>
+    </marker>
+  </defs>
+
+  <!-- ══════════════════════════════════════════
+       LEGEND
+  ══════════════════════════════════════════ -->
+  <rect x="20" y="530" width="260" height="78" rx="8" fill="white" stroke="#d1d5db" stroke-width="1.5"/>
+  <text x="150" y="550" text-anchor="middle" font-size="12" font-weight="bold" fill="#1a2e4a">Legend</text>
+  <!-- Blue arrow -->
+  <line x1="32" y1="564" x2="70" y2="564" stroke="#1e6fd9" stroke-width="2" marker-end="url(#arrowBlue)"/>
+  <text x="78" y="568" font-size="11" fill="#1a2e4a">Data Input / Request</text>
+  <!-- Green arrow -->
+  <line x1="32" y1="584" x2="70" y2="584" stroke="#2ecc71" stroke-width="2" marker-end="url(#arrowGreen)"/>
+  <text x="78" y="588" font-size="11" fill="#1a2e4a">Data Output / Response</text>
+  <!-- Purple arrow -->
+  <line x1="32" y1="601" x2="70" y2="601" stroke="#9b59b6" stroke-width="2" marker-end="url(#arrowPurple)"/>
+  <text x="78" y="605" font-size="11" fill="#1a2e4a">Database Read/Write</text>
+
+</svg>
